@@ -89,9 +89,7 @@ class _BState extends State<B> {
       ),
 
 
-      body: displayProducts.isEmpty
-          ? const Center(child: Text('No products available to sell'),)
-          : Column(
+      body: Column(
              children: [
               Padding(padding: const EdgeInsets.all(10),
               child: TextField(
@@ -103,10 +101,21 @@ class _BState extends State<B> {
                 border: OutlineInputBorder(),
                 )
               ),),
-              Expanded(child:ListView.builder(
-              padding: const EdgeInsets.all(12),
-              itemCount: displayProducts.length,
-              itemBuilder: (context, index) {
+
+              Expanded(child: displayProducts.isEmpty
+                ? const Center(
+                child: Text(
+                "No Product Found",
+                    style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    ),
+                    ),
+                    )
+            : ListView.builder(
+                padding: const EdgeInsets.all(12),
+                itemCount: displayProducts.length,
+                itemBuilder: (context, index) {
                 final product = displayProducts[index];
                 final id = product['id'] as int;
                 final name = product['name']?.toString() ?? 'Unnamed product';
@@ -189,7 +198,7 @@ class _BState extends State<B> {
               context,
              MaterialPageRoute(
              builder: (context) => CartPage(
-             products: displayProducts,
+             products: widget.products,
              cartQty: _cartQty,
                   ),
                 ),

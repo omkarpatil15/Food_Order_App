@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'database/database_helper.dart';
-import 'history_page.dart';
+// import 'history_page.dart';
 
 
 class HistoryDetailsPage extends StatefulWidget {
@@ -124,7 +124,7 @@ void initState() {
 
                   Text("Price : ₹${item["price"]}"),
 
-                  Text("Qty : ${item["qty"]}"),
+                  Text("Qty : ${item["quantity"]}"),
 
                   Text(
                     "Total : ₹${item["total"]}",
@@ -136,6 +136,8 @@ void initState() {
 
                   ],
                  ),
+
+                 
                   ),
                  );
                   },

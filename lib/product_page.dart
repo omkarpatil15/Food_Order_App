@@ -309,9 +309,22 @@ class _AState extends State<A> {
            return name.contains(searchText.toLowerCase());
             }).toList();
 
+
           if (products.isEmpty) {
             return const Center(child: Text('No products found.'));
           }
+          if (filteredProducts.isEmpty) {
+              return const Center(
+             child: Text(
+               "No Product Found",
+              style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+                ),
+                ),
+                );
+          }
+
           return RefreshIndicator(
             onRefresh: _refreshProducts,
             child: ListView.builder(
