@@ -14,7 +14,9 @@ class A extends StatefulWidget {
 class _AState extends State<A> {
   Future<List<Map<String, dynamic>>>? _productsFuture;
 
+  final TextEditingController _searchController = TextEditingController();
 
+   String searchText = "";
 
   @override
   void initState() {
@@ -262,14 +264,35 @@ class _AState extends State<A> {
     );
   }
 
-  @override
+@override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Products'),
         centerTitle: true,
       ),
-      body: FutureBuilder<List<Map<String, dynamic>>>(
+      body: Column(
+  children: [
+
+    Padding(
+      padding: const EdgeInsets.all(10),
+      child: TextField(
+        controller: _searchController,
+        decoration: const InputDecoration(
+          hintText: "Search Product",
+          prefixIcon: Icon(Icons.search),
+          border: OutlineInputBorder(),
+        ),
+        onChanged: (value) {
+          setState(() {
+            searchText = value;
+          });
+        },
+      ),
+    ),
+
+    Expanded(
+      child: FutureBuilder<List<Map<String, dynamic>>>(
         future: _productsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -279,25 +302,33 @@ class _AState extends State<A> {
             return Center(child: Text('Error: ${snapshot.error}'));
           }
           final products = snapshot.data ?? [];
+          final filteredProducts = products.where((product) {
+          final name = product["name"].toString().toLowerCase();
+
+           return name.contains(searchText.toLowerCase());
+            }).toList();
           if (products.isEmpty) {
             return const Center(child: Text('No products found.'));
           }
           return RefreshIndicator(
             onRefresh: _refreshProducts,
             child: ListView.builder(
-              itemCount: products.length,
+              itemCount: filteredProducts.length,
               itemBuilder: (context, index) {
                 return _buildProductCard(products[index]);
               },
             ),
-          );
-        },
+            );
+           },
+          ),
+        )
+       ]
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _showAddProductDialog,
         child: const Icon(Icons.add),
       ),
-    );
+      );
   }
 }
 
