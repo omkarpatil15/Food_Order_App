@@ -302,11 +302,13 @@ class _AState extends State<A> {
             return Center(child: Text('Error: ${snapshot.error}'));
           }
           final products = snapshot.data ?? [];
+
           final filteredProducts = products.where((product) {
           final name = product["name"].toString().toLowerCase();
 
            return name.contains(searchText.toLowerCase());
             }).toList();
+
           if (products.isEmpty) {
             return const Center(child: Text('No products found.'));
           }
@@ -315,7 +317,7 @@ class _AState extends State<A> {
             child: ListView.builder(
               itemCount: filteredProducts.length,
               itemBuilder: (context, index) {
-                return _buildProductCard(products[index]);
+                return _buildProductCard(filteredProducts[index]);
               },
             ),
             );

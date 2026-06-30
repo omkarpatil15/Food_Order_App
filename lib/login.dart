@@ -134,8 +134,8 @@ class _LoginState extends State<Login> {
                     color: message.contains('successful')
                         ? Colors.green
                         : message.contains('Error')
-                        ? Colors.red
-                        : Colors.orange,
+                        ? const Color.fromARGB(221, 255, 17, 0)
+                        : const Color.fromARGB(255, 219, 143, 29),
                     fontWeight: FontWeight.w500,
                   ),
                   textAlign: TextAlign.center,

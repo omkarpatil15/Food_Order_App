@@ -15,6 +15,8 @@ class B extends StatefulWidget {
 class _BState extends State<B> {
   late List<Map<String, dynamic>> displayProducts;
 
+  final TextEditingController searchController = TextEditingController();
+
   // productId -> quantity
   final Map<int, int> _cartQty = {};
 
@@ -53,6 +55,21 @@ class _BState extends State<B> {
     }
   });
   }
+
+  void _searchProduct(String value) {
+  setState(() {
+    if (value.isEmpty) {
+      displayProducts = List.from(widget.products);
+    } else {
+      displayProducts = widget.products.where((product) {
+        return product["name"]
+            .toString()
+            .toLowerCase()
+            .contains(value.toLowerCase());
+      }).toList();
+    }
+  });
+  }
   
 
   @override
@@ -73,8 +90,20 @@ class _BState extends State<B> {
 
 
       body: displayProducts.isEmpty
-          ? const Center(child: Text('No products available to sell'))
-          : ListView.builder(
+          ? const Center(child: Text('No products available to sell'),)
+          : Column(
+             children: [
+              Padding(padding: const EdgeInsets.all(10),
+              child: TextField(
+                controller: searchController,
+                onChanged: _searchProduct,
+                decoration: const InputDecoration(
+                hintText: "Search Product...",
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
+                )
+              ),),
+              Expanded(child:ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: displayProducts.length,
               itemBuilder: (context, index) {
@@ -144,12 +173,15 @@ class _BState extends State<B> {
 
 
 
-                      ],
+                       ],
+                     ),
                     ),
-                  ),
-                );
-              },
-      ),
+                  );
+                 },
+                ),
+               )
+             ],
+            ),
 
             bottomNavigationBar: InkWell(
               onTap: () async {

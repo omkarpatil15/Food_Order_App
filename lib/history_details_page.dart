@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'database/database_helper.dart';
+import 'history_page.dart';
 
-class HistoryDetailsPage extends StatelessWidget {
+
+class HistoryDetailsPage extends StatefulWidget {
 
   final Map<String, dynamic> history;
 
@@ -8,6 +11,23 @@ class HistoryDetailsPage extends StatelessWidget {
     super.key,
     required this.history,
   });
+
+  @override
+  State<HistoryDetailsPage> createState() => _HistoryDetailsPageState();
+}
+
+class _HistoryDetailsPageState extends State<HistoryDetailsPage> {
+
+late Future<List<Map<String, dynamic>>> itemsFuture;
+
+@override
+void initState() {
+  super.initState();
+
+  itemsFuture = DatabaseHelper().getHistoryItems(
+    widget.history["id"],
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +43,7 @@ class HistoryDetailsPage extends StatelessWidget {
           children: [
 
              Text(
-               "Bill No : ${history["id"]}",
+               "Bill No : ${widget.history["id"]}",
               style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -32,7 +52,7 @@ class HistoryDetailsPage extends StatelessWidget {
               ),
 
             Text(
-              "Customer : ${history["customerName"]}",
+              "Customer : ${widget.history["customerName"]}",
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -42,25 +62,87 @@ class HistoryDetailsPage extends StatelessWidget {
             const SizedBox(height: 10),
 
             Text(
-              "Mobile : ${history["mobileNumber"]}",
+              "Mobile : ${widget.history["mobileNumber"]}",
             ),
 
             const SizedBox(height: 10),
 
             Text(
-              "Date : ${history["date"]}",
+              "Date : ${widget.history["date"]}",
             ),
 
             const Divider(),
 
             Text(
-              "Grand Total : ₹${history["grandTotal"]}",
+              "Grand Total : ₹${widget.history["grandTotal"]}",
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
             ),
+
+
+            const SizedBox(height: 20),
+
+              const Text(
+               "Products",
+                     style: TextStyle(
+                   fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                const SizedBox(height: 10),
+
+                Expanded(
+                  child: FutureBuilder<List<Map<String, dynamic>>>(
+                   future: itemsFuture,
+                   builder: (context, snapshot) {
+
+                   if (!snapshot.hasData) {
+                    return const Center(
+                    child: CircularProgressIndicator(),
+                       );
+                          }
+
+                final items = snapshot.data!;
+
+                    return ListView.builder(
+                       itemCount: items.length,
+                       itemBuilder: (context, index) {
+
+          final item = items[index];
+
+          return Card(
+            child: ListTile(
+              title: Text(item["productName"]),
+
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+                  Text("Price : ₹${item["price"]}"),
+
+                  Text("Qty : ${item["qty"]}"),
+
+                  Text(
+                    "Total : ₹${item["total"]}",
+                    style: const TextStyle(
+                      color: Colors.green,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  ],
+                 ),
+                  ),
+                 );
+                  },
+                   );
+                  },
+                ),
+              ),
 
           ],
         ),

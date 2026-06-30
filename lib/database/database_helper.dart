@@ -151,7 +151,6 @@ class DatabaseHelper {
   Future<int> addHistoryItem(int historyId,String productName,int price,int quantity,int total,) async {
 
   final db = await database;
-
   return await db.insert(
     'history_items',
     {
@@ -167,7 +166,6 @@ class DatabaseHelper {
    Future<List<Map<String, dynamic>>> getHistory() async {
 
     final db = await database;
-
     return await db.query(
        'history',
        orderBy: 'id DESC',
